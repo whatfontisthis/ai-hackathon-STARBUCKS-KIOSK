@@ -1,0 +1,2877 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 미래형 키오스크 프로젝트 - 스타벅스</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: linear-gradient(135deg, #006241 0%, #004d33 100%);
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 100vw;
+            height: 100vh;
+            max-width: 1920px;
+            max-height: 1080px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: white;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* 시작 화면 */
+        .start-screen {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #006241 0%, #004d33 100%);
+            color: white;
+            position: relative;
+        }
+
+        .language-toggle {
+            position: absolute;
+            top: 40px;
+            left: 60px;
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 3px solid white;
+            border-radius: 50%;
+            font-size: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .language-toggle:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        .accessibility-mode .language-toggle {
+            width: 120px;
+            height: 120px;
+            font-size: 60px;
+            top: 30px;
+            left: 45px;
+        }
+
+        .logo {
+            width: 200px;
+            height: 200px;
+            object-fit: contain;
+            margin-right: 40px;
+        }
+
+        .header-logo {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin-right: 20px;
+        }
+
+        .start-screen h1 {
+            font-size: 64px;
+            margin-bottom: 80px;
+            font-weight: 700;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mode-buttons {
+            display: flex;
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        .mode-btn {
+            width: 500px;
+            height: 300px;
+            background: white;
+            color: #006241;
+            border: none;
+            border-radius: 30px;
+            font-size: 48px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .mode-btn:hover {
+            background: #006241;
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .mode-btn .subtitle {
+            font-size: 28px;
+            font-weight: 400;
+            color: #666;
+        }
+
+        .mode-btn:hover .subtitle {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* 언어 선택 모달 */
+        .language-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .language-modal.active {
+            display: flex;
+        }
+
+        .language-modal-content {
+            background: white;
+            border-radius: 30px;
+            padding: 60px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease;
+            text-align: center;
+        }
+
+        .language-modal-title {
+            font-size: 48px;
+            font-weight: 700;
+            color: #006241;
+            margin-bottom: 40px;
+        }
+
+        .language-modal-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .language-modal-btn {
+            width: 100%;
+            height: 120px;
+            background: #f5f5f5;
+            color: #006241;
+            border: 3px solid #006241;
+            border-radius: 20px;
+            font-size: 32px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .language-modal-btn:hover {
+            background: #006241;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .accessibility-mode .language-modal-content {
+            padding: 90px;
+            max-width: 900px;
+        }
+
+        .accessibility-mode .language-modal-title {
+            font-size: 72px;
+        }
+
+        .accessibility-mode .language-modal-btn {
+            height: 180px;
+            font-size: 48px;
+        }
+
+        /* 메인 화면 */
+        .main-screen {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            background: #f5f5f5;
+        }
+
+        .main-screen.active {
+            display: flex;
+        }
+
+        .header {
+            background: #006241;
+            color: white;
+            padding: 30px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            gap: 30px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .header h2 {
+            font-size: 48px;
+            font-weight: 700;
+        }
+
+        .header-search {
+            flex: 1;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 20px 60px 20px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 28px;
+            font-family: 'Noto Sans KR', sans-serif;
+            background: white;
+            color: #333;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            transform: scale(1.02);
+        }
+
+        .search-input::placeholder {
+            color: #999;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 28px;
+            color: #666;
+            pointer-events: none;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .header-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            border-radius: 15px;
+            padding: 15px 30px;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .header-btn:hover {
+            background: white;
+            color: #006241;
+        }
+
+        .content {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 400px;
+            background: white;
+            padding: 40px;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+        }
+
+        .category-btn {
+            width: 100%;
+            padding: 30px;
+            margin-bottom: 20px;
+            background: #f5f5f5;
+            border: 3px solid #006241;
+            border-radius: 20px;
+            font-size: 32px;
+            font-weight: 500;
+            color: #006241;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: #006241;
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            background: white;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .menu-item {
+            background: white;
+            border: 3px solid #e0e0e0;
+            border-radius: 25px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .menu-item-image {
+            width: 100%;
+            max-width: 250px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            background: #f5f5f5;
+        }
+
+        .menu-item:hover {
+            border-color: #006241;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 98, 65, 0.3);
+        }
+
+        .menu-item-name {
+            font-size: 36px;
+            font-weight: 700;
+            color: #006241;
+            margin-bottom: 15px;
+        }
+
+        .menu-item-desc {
+            font-size: 22px;
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .menu-item-price {
+            font-size: 32px;
+            font-weight: 700;
+            color: #006241;
+            margin-top: 15px;
+        }
+
+        .cart-sidebar {
+            width: 500px;
+            background: white;
+            padding: 40px;
+            box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-title {
+            font-size: 40px;
+            font-weight: 700;
+            color: #006241;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 30px;
+        }
+
+        .cart-item {
+            background: #f5f5f5;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-size: 28px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .cart-item-price {
+            font-size: 24px;
+            color: #666;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .quantity-btn {
+            width: 50px;
+            height: 50px;
+            border: 2px solid #006241;
+            background: white;
+            color: #006241;
+            border-radius: 10px;
+            font-size: 28px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quantity-btn:hover {
+            background: #006241;
+            color: white;
+        }
+
+        .quantity {
+            font-size: 28px;
+            font-weight: 700;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .remove-btn {
+            background: #ff4444;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 20px;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .remove-btn:hover {
+            background: #cc0000;
+        }
+
+        .cart-footer {
+            border-top: 3px solid #e0e0e0;
+            padding-top: 30px;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .cart-total-label {
+            font-size: 36px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .cart-total-price {
+            font-size: 40px;
+            font-weight: 700;
+            color: #006241;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 30px;
+            background: #006241;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 36px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkout-btn:hover {
+            background: #004d33;
+            transform: scale(1.02);
+        }
+
+        .checkout-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* 옵션 선택 화면 */
+        .option-screen {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #f5f5f5;
+            padding: 60px;
+        }
+
+        .option-screen.active {
+            display: flex;
+        }
+
+        .option-container {
+            background: white;
+            border-radius: 30px;
+            padding: 60px;
+            max-width: 1000px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .option-title {
+            font-size: 56px;
+            font-weight: 700;
+            color: #006241;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .option-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 3px solid #006241;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 36px;
+            font-weight: 700;
+            color: #006241;
+        }
+
+        .option-btn:hover,
+        .option-btn.active {
+            background: #006241;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .size-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .size-btn {
+            background: white;
+            border: 3px solid #006241;
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 28px;
+            font-weight: 700;
+            color: #006241;
+        }
+
+        .size-btn:hover,
+        .size-btn.active {
+            background: #006241;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .custom-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .custom-option-item {
+            background: white;
+            border: 3px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .custom-option-item:hover,
+        .custom-option-item.selected {
+            border-color: #006241;
+            background: #f0f8f5;
+        }
+
+        .custom-option-name {
+            font-size: 28px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .custom-option-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: #006241;
+        }
+
+        .custom-option-checkbox {
+            width: 30px;
+            height: 30px;
+            border: 3px solid #006241;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+        }
+
+        .custom-option-item.selected .custom-option-checkbox {
+            background: #006241;
+        }
+
+        .custom-option-item.selected .custom-option-checkbox::after {
+            content: '✓';
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .option-nav {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .option-nav-btn {
+            padding: 25px 60px;
+            border: none;
+            border-radius: 20px;
+            font-size: 32px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option-next {
+            background: #006241;
+            color: white;
+        }
+
+        .option-next:hover {
+            background: #004d33;
+            transform: scale(1.02);
+        }
+
+        .option-next:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .option-back {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .option-back:hover {
+            background: #ccc;
+        }
+
+        .accessibility-mode .option-container {
+            padding: 90px;
+            max-width: 1500px;
+        }
+
+        .accessibility-mode .option-title {
+            font-size: 84px;
+        }
+
+        .accessibility-mode .option-btn {
+            padding: 60px;
+            font-size: 54px;
+        }
+
+        .accessibility-mode .size-btn {
+            padding: 45px 30px;
+            font-size: 42px;
+        }
+
+        .accessibility-mode .custom-option-name {
+            font-size: 42px;
+        }
+
+        .accessibility-mode .custom-option-price {
+            font-size: 36px;
+        }
+
+        .accessibility-mode .option-nav-btn {
+            padding: 37px 90px;
+            font-size: 48px;
+        }
+
+        /* 결제 화면 */
+        .payment-screen {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #f5f5f5;
+            padding: 60px;
+        }
+
+        .payment-screen.active {
+            display: flex;
+        }
+
+        .payment-container {
+            background: white;
+            border-radius: 30px;
+            padding: 60px;
+            max-width: 1200px;
+            width: 100%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .payment-title {
+            font-size: 56px;
+            font-weight: 700;
+            color: #006241;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .order-summary {
+            background: #f5f5f5;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .order-summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 0;
+            border-bottom: 2px solid #e0e0e0;
+            font-size: 32px;
+        }
+
+        .order-summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 3px solid #006241;
+            font-size: 40px;
+            font-weight: 700;
+            color: #006241;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .payment-method {
+            background: white;
+            border: 3px solid #e0e0e0;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 28px;
+            font-weight: 500;
+        }
+
+        .payment-method:hover,
+        .payment-method.active {
+            border-color: #006241;
+            background: #006241;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .payment-actions {
+            display: flex;
+            gap: 30px;
+        }
+
+        .payment-btn {
+            flex: 1;
+            padding: 35px;
+            border: none;
+            border-radius: 20px;
+            font-size: 36px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-confirm {
+            background: #006241;
+            color: white;
+        }
+
+        .payment-confirm:hover {
+            background: #004d33;
+            transform: scale(1.02);
+        }
+
+        .payment-cancel {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .payment-cancel:hover {
+            background: #ccc;
+        }
+
+        /* 완료 화면 */
+        .complete-screen {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #006241 0%, #004d33 100%);
+            color: white;
+            padding: 60px;
+        }
+
+        .complete-screen.active {
+            display: flex;
+        }
+
+        .complete-container {
+            text-align: center;
+            max-width: 700px;
+            width: 90%;
+        }
+
+        .complete-icon {
+            font-size: 80px;
+            margin-bottom: 30px;
+        }
+
+        .complete-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .order-number {
+            font-size: 36px;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            display: inline-block;
+        }
+
+        .order-info {
+            font-size: 24px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .complete-btn {
+            padding: 20px 60px;
+            background: white;
+            color: #006241;
+            border: none;
+            border-radius: 15px;
+            font-size: 28px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .complete-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* 접근성 모드 스타일 */
+        .accessibility-mode {
+            font-size: 1.5em;
+        }
+
+        .accessibility-mode .menu-item-name {
+            font-size: 54px;
+        }
+
+        .accessibility-mode .menu-item-desc {
+            font-size: 33px;
+        }
+
+        .accessibility-mode .menu-item-price {
+            font-size: 48px;
+        }
+
+        .accessibility-mode .category-btn {
+            padding: 45px;
+            font-size: 48px;
+        }
+
+        .accessibility-mode .menu-item {
+            padding: 45px;
+        }
+
+        .accessibility-mode .menu-item-image {
+            max-width: 375px;
+            height: 300px;
+        }
+
+        .accessibility-mode .header h2 {
+            font-size: 72px;
+        }
+
+        .accessibility-mode .search-input {
+            padding: 30px 90px 30px 45px;
+            font-size: 42px;
+            border-radius: 45px;
+        }
+
+        .accessibility-mode .search-icon {
+            right: 37px;
+            font-size: 42px;
+        }
+
+        .accessibility-mode .logo {
+            width: 300px;
+            height: 300px;
+            margin-right: 60px;
+        }
+
+        .accessibility-mode .header-logo {
+            width: 150px;
+            height: 150px;
+        }
+
+        .accessibility-mode .header-btn {
+            padding: 22px 45px;
+            font-size: 36px;
+        }
+
+        .accessibility-mode .cart-title {
+            font-size: 60px;
+        }
+
+        .accessibility-mode .cart-item-name {
+            font-size: 42px;
+        }
+
+        .accessibility-mode .cart-item-price {
+            font-size: 36px;
+        }
+
+        .accessibility-mode .checkout-btn {
+            padding: 45px;
+            font-size: 54px;
+        }
+
+        /* 음성 안내 버튼 */
+        .voice-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 100px;
+            height: 100px;
+            background: #006241;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 40px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .voice-toggle:hover {
+            background: #004d33;
+            transform: scale(1.1);
+        }
+
+        .voice-toggle.active {
+            background: #ff4444;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        /* 메뉴 상세 정보 모달 */
+        .menu-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .menu-modal.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .menu-modal-content {
+            background: white;
+            border-radius: 30px;
+            padding: 60px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .menu-modal-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #e0e0e0;
+            border: none;
+            border-radius: 50%;
+            font-size: 28px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            color: #333;
+        }
+
+        .menu-modal-close:hover {
+            background: #006241;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .menu-modal-image {
+            width: 100%;
+            max-width: 500px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin: 0 auto 30px;
+            display: block;
+            background: #f5f5f5;
+        }
+
+        .menu-modal-name {
+            font-size: 48px;
+            font-weight: 700;
+            color: #006241;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .menu-modal-desc {
+            font-size: 28px;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .menu-modal-price {
+            font-size: 42px;
+            font-weight: 700;
+            color: #006241;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .menu-modal-actions {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .menu-modal-btn {
+            padding: 25px 50px;
+            border: none;
+            border-radius: 20px;
+            font-size: 32px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            max-width: 300px;
+        }
+
+        .menu-modal-add {
+            background: #006241;
+            color: white;
+        }
+
+        .menu-modal-add:hover {
+            background: #004d33;
+            transform: scale(1.05);
+        }
+
+        .menu-modal-cancel {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .menu-modal-cancel:hover {
+            background: #ccc;
+        }
+
+        .accessibility-mode .menu-modal-content {
+            padding: 90px;
+            max-width: 1200px;
+        }
+
+        .accessibility-mode .menu-modal-name {
+            font-size: 72px;
+        }
+
+        .accessibility-mode .menu-modal-desc {
+            font-size: 42px;
+        }
+
+        .accessibility-mode .menu-modal-price {
+            font-size: 63px;
+        }
+
+        .accessibility-mode .menu-modal-btn {
+            padding: 37px 75px;
+            font-size: 48px;
+        }
+
+        .accessibility-mode .menu-modal-image {
+            max-width: 750px;
+            height: 600px;
+        }
+
+        .accessibility-mode .menu-modal-close {
+            width: 75px;
+            height: 75px;
+            font-size: 42px;
+        }
+
+        /* 반응형 조정 - 화면 크기에 맞게 스케일 조정 (16:9 비율 유지) */
+        @media (max-width: 1920px) and (max-height: 1080px) {
+            .container {
+                transform: scale(min(calc(100vw / 1920), calc(100vh / 1080)));
+                transform-origin: top left;
+            }
+        }
+
+        @media (max-width: 1920px) and (min-height: 1080px) {
+            .container {
+                transform: scale(calc(100vw / 1920));
+                transform-origin: top left;
+            }
+        }
+
+        @media (min-width: 1920px) and (max-height: 1080px) {
+            .container {
+                transform: scale(calc(100vh / 1080));
+                transform-origin: top left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 언어 선택 모달 -->
+        <div class="language-modal" id="languageModal" onclick="closeLanguageModal(event)">
+            <div class="language-modal-content" onclick="event.stopPropagation()">
+                <h2 class="language-modal-title" id="languageModalTitle">언어 선택</h2>
+                <div class="language-modal-buttons">
+                    <button class="language-modal-btn" onclick="selectLanguage('ko')">한국어</button>
+                    <button class="language-modal-btn" onclick="selectLanguage('en')">English</button>
+                    <button class="language-modal-btn" onclick="selectLanguage('ja')">日本語</button>
+                    <button class="language-modal-btn" onclick="selectLanguage('zh')">中文</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 시작 화면 -->
+        <div class="start-screen" id="startScreen" style="display: none;">
+            <button class="language-toggle" onclick="openLanguageModal()" title="언어 선택">🌐</button>
+            <h1>
+                <img src="images/starbucks.jpg" alt="Starbucks Logo" class="logo">
+                <span id="startTitle">스타벅스 키오스크</span>
+            </h1>
+            <div class="mode-buttons">
+                <button class="mode-btn" onclick="selectMode('normal')">
+                    <span id="normalModeText">일반 모드</span>
+                    <span class="subtitle" id="normalModeSubtitle">빠른 주문</span>
+                </button>
+                <button class="mode-btn" onclick="selectMode('accessibility')">
+                    <span id="accessibilityModeText">접근성 모드</span>
+                    <span class="subtitle" id="accessibilityModeSubtitle">노인·장애인용</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 메인 화면 -->
+        <div class="main-screen" id="mainScreen">
+            <div class="header">
+                <div class="header-left">
+                    <img src="images/starbucks.jpg" alt="Starbucks Logo" class="header-logo">
+                    <h2>메뉴 선택</h2>
+                </div>
+                <div class="header-search">
+                    <input type="text" class="search-input" id="searchInput" placeholder="메뉴 검색..." oninput="searchMenu()">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <div class="header-controls">
+                    <button class="header-btn" onclick="toggleVoice()" id="voiceToggle">
+                        🔊 음성 안내
+                    </button>
+                    <button class="header-btn" onclick="goToStart()">처음으로</button>
+                </div>
+            </div>
+            <div class="content">
+                <div class="sidebar">
+                    <button class="category-btn active" onclick="selectCategory('all')">전체</button>
+                    <button class="category-btn" onclick="selectCategory('drinks')">음료</button>
+                    <button class="category-btn" onclick="selectCategory('food')">푸드</button>
+                    <button class="category-btn" onclick="selectCategory('dessert')">디저트</button>
+                </div>
+                <div class="main-content">
+                    <div class="menu-grid" id="menuGrid"></div>
+                </div>
+                <div class="cart-sidebar">
+                    <div class="cart-title">장바구니</div>
+                    <div class="cart-items" id="cartItems"></div>
+                    <div class="cart-footer">
+                        <div class="cart-total">
+                            <span class="cart-total-label">합계</span>
+                            <span class="cart-total-price" id="cartTotal">0원</span>
+                        </div>
+                        <button class="checkout-btn" onclick="goToPayment()" id="checkoutBtn" disabled>
+                            결제하기
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 옵션 선택 화면 - Hot/Cold -->
+        <div class="option-screen" id="hotColdScreen">
+            <div class="option-container">
+                <h2 class="option-title" id="hotColdTitle">온도를 선택하세요</h2>
+                <div class="option-buttons">
+                    <button class="option-btn" onclick="selectHotCold('hot')">🔥 뜨거운</button>
+                    <button class="option-btn" onclick="selectHotCold('cold')">❄️ 차가운</button>
+                </div>
+                <div class="option-nav">
+                    <button class="option-nav-btn option-back" onclick="goBackFromOptions()">이전</button>
+                    <button class="option-nav-btn option-next" onclick="goToSizeSelection()" id="hotColdNextBtn" disabled>다음</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 옵션 선택 화면 - 사이즈 -->
+        <div class="option-screen" id="sizeScreen">
+            <div class="option-container">
+                <h2 class="option-title" id="sizeTitle">사이즈를 선택하세요</h2>
+                <div class="size-buttons">
+                    <button class="size-btn" onclick="selectSize('short')">Short</button>
+                    <button class="size-btn" onclick="selectSize('tall')">Tall</button>
+                    <button class="size-btn" onclick="selectSize('grande')">Grande</button>
+                    <button class="size-btn" onclick="selectSize('venti')">Venti</button>
+                </div>
+                <div class="option-nav">
+                    <button class="option-nav-btn option-back" onclick="goBackToHotCold()">이전</button>
+                    <button class="option-nav-btn option-next" onclick="goToCustomOptions()" id="sizeNextBtn" disabled>다음</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 옵션 선택 화면 - 커스텀 -->
+        <div class="option-screen" id="customScreen">
+            <div class="option-container">
+                <h2 class="option-title" id="customTitle">커스텀 옵션을 선택하세요</h2>
+                <div class="custom-options" id="customOptionsList">
+                    <!-- JavaScript로 동적 생성 -->
+                </div>
+                <div class="option-nav">
+                    <button class="option-nav-btn option-back" onclick="goBackToSize()">이전</button>
+                    <button class="option-nav-btn option-next" onclick="addToCartWithOptions()">장바구니에 추가</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 결제 화면 -->
+        <div class="payment-screen" id="paymentScreen">
+            <div class="payment-container">
+                <h2 class="payment-title">결제하기</h2>
+                <div class="order-summary" id="orderSummary"></div>
+                <div class="payment-methods">
+                    <div class="payment-method" onclick="selectPaymentMethod('card')">
+                        💳 카드 결제
+                    </div>
+                    <div class="payment-method" onclick="selectPaymentMethod('mobile')">
+                        📱 모바일 결제
+                    </div>
+                    <div class="payment-method" onclick="selectPaymentMethod('cash')">
+                        💵 현금 결제
+                    </div>
+                </div>
+                <div class="payment-actions">
+                    <button class="payment-btn payment-confirm" onclick="completePayment()" id="paymentConfirmBtn" disabled>
+                        결제 확인
+                    </button>
+                    <button class="payment-btn payment-cancel" onclick="goToMain()">
+                        취소
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 완료 화면 -->
+        <div class="complete-screen" id="completeScreen">
+            <div class="complete-container">
+                <div class="complete-icon">✅</div>
+                <h1 class="complete-title">주문이 완료되었습니다</h1>
+                <div class="order-number" id="orderNumber"></div>
+                <div class="order-info" id="orderInfo"></div>
+                <button class="complete-btn" onclick="resetOrder()">새 주문하기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 메뉴 상세 정보 모달 -->
+    <div class="menu-modal" id="menuModal" onclick="closeMenuModal(event)">
+        <div class="menu-modal-content" onclick="event.stopPropagation()">
+            <button class="menu-modal-close" onclick="closeMenuModal()">×</button>
+            <img id="modalImage" src="" alt="" class="menu-modal-image" style="display: none;">
+            <h2 class="menu-modal-name" id="modalName"></h2>
+            <p class="menu-modal-desc" id="modalDesc"></p>
+            <div class="menu-modal-price" id="modalPrice"></div>
+            <div class="menu-modal-actions">
+                <button class="menu-modal-btn menu-modal-add" onclick="addToCartFromModal()">장바구니에 추가</button>
+                <button class="menu-modal-btn menu-modal-cancel" onclick="closeMenuModal()">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 음성 안내 토글 버튼 -->
+    <button class="voice-toggle" id="voiceToggleBtn" onclick="toggleVoice()" style="display: none;">
+        🔊
+    </button>
+
+    <script>
+        // 전역 변수
+        let currentLanguage = 'ko'; // 기본 언어: 한국어
+        let currentMode = 'normal';
+        let currentCategory = 'all';
+        let cart = [];
+        let voiceEnabled = false;
+        let selectedPaymentMethod = null;
+        let currentModalMenu = null;
+        let currentModalCategory = null;
+        
+        // 옵션 선택 관련 변수
+        let currentOptionMenu = null;
+        let currentOptionCategory = null;
+        let selectedHotCold = null;
+        let selectedSize = null;
+        let selectedCustomOptions = [];
+        
+        // 주문 번호 카운터 (1부터 시작)
+        let orderNumberCounter = 1;
+        
+        // 커스텀 옵션 목록
+        const customOptionsList = [
+            { id: 'shot', name: '샷 추가', price: 500 },
+            { id: 'topping', name: '토핑 추가', price: 500 },
+            { id: 'chocolate', name: '초콜릿', price: 500 },
+            { id: 'whipping', name: '휘핑 크림', price: 500 },
+            { id: 'syrup', name: '시럽 추가', price: 500 },
+            { id: 'milk', name: '우유 추가', price: 500 }
+        ];
+
+        // 번역 데이터
+        const translations = {
+            ko: {
+                // 시작 화면
+                startTitle: '스타벅스 키오스크',
+                normalModeText: '일반 모드',
+                normalModeSubtitle: '빠른 주문',
+                accessibilityModeText: '접근성 모드',
+                accessibilityModeSubtitle: '노인·장애인용',
+                // 메인 화면
+                menuSelection: '메뉴 선택',
+                searchPlaceholder: '메뉴 검색...',
+                all: '전체',
+                drinks: '음료',
+                food: '푸드',
+                dessert: '디저트',
+                cart: '장바구니',
+                emptyCart: '장바구니가 비어있습니다',
+                total: '합계',
+                checkout: '결제하기',
+                // 헤더
+                voiceGuide: '음성 안내',
+                voiceGuideOff: '음성 안내 끄기',
+                goHome: '처음으로',
+                // 결제
+                payment: '결제하기',
+                totalPayment: '총 결제금액',
+                paymentConfirm: '결제 확인',
+                cancel: '취소',
+                cardPayment: '카드 결제',
+                mobilePayment: '모바일 결제',
+                cashPayment: '현금 결제',
+                // 완료
+                orderComplete: '주문이 완료되었습니다',
+                orderNumber: '주문 번호',
+                orderInfo: '주문 내역',
+                newOrder: '새 주문하기',
+                // 모달
+                addToCart: '장바구니에 추가',
+                close: '닫기',
+                // 검색
+                noResults: '검색 결과가 없습니다'
+            },
+            en: {
+                startTitle: 'Starbucks Kiosk',
+                normalModeText: 'Normal Mode',
+                normalModeSubtitle: 'Quick Order',
+                accessibilityModeText: 'Accessibility Mode',
+                accessibilityModeSubtitle: 'For Elderly & Disabled',
+                menuSelection: 'Menu Selection',
+                searchPlaceholder: 'Search menu...',
+                all: 'All',
+                drinks: 'Drinks',
+                food: 'Food',
+                dessert: 'Dessert',
+                cart: 'Cart',
+                emptyCart: 'Cart is empty',
+                total: 'Total',
+                checkout: 'Checkout',
+                voiceGuide: 'Voice Guide',
+                voiceGuideOff: 'Turn Off Voice Guide',
+                goHome: 'Home',
+                payment: 'Payment',
+                totalPayment: 'Total Payment',
+                paymentConfirm: 'Confirm Payment',
+                cancel: 'Cancel',
+                cardPayment: 'Card Payment',
+                mobilePayment: 'Mobile Payment',
+                cashPayment: 'Cash Payment',
+                orderComplete: 'Order Complete',
+                orderNumber: 'Order Number',
+                orderInfo: 'Order Details',
+                newOrder: 'New Order',
+                addToCart: 'Add to Cart',
+                close: 'Close',
+                noResults: 'No results found'
+            },
+            ja: {
+                startTitle: 'スターバックス キオスク',
+                normalModeText: '通常モード',
+                normalModeSubtitle: 'クイック注文',
+                accessibilityModeText: 'アクセシビリティモード',
+                accessibilityModeSubtitle: '高齢者・障害者向け',
+                menuSelection: 'メニュー選択',
+                searchPlaceholder: 'メニューを検索...',
+                all: 'すべて',
+                drinks: '飲み物',
+                food: 'フード',
+                dessert: 'デザート',
+                cart: 'カート',
+                emptyCart: 'カートが空です',
+                total: '合計',
+                checkout: '決済',
+                voiceGuide: '音声ガイド',
+                voiceGuideOff: '音声ガイドをオフ',
+                goHome: 'ホーム',
+                payment: '決済',
+                totalPayment: '合計金額',
+                paymentConfirm: '支払い確認',
+                cancel: 'キャンセル',
+                cardPayment: 'カード決済',
+                mobilePayment: 'モバイル決済',
+                cashPayment: '現金決済',
+                orderComplete: '注文が完了しました',
+                orderNumber: '注文番号',
+                orderInfo: '注文詳細',
+                newOrder: '新規注文',
+                addToCart: 'カートに追加',
+                close: '閉じる',
+                noResults: '検索結果がありません'
+            },
+            zh: {
+                startTitle: '星巴克自助点餐机',
+                normalModeText: '普通模式',
+                normalModeSubtitle: '快速点餐',
+                accessibilityModeText: '无障碍模式',
+                accessibilityModeSubtitle: '适合老年人及残疾人',
+                menuSelection: '菜单选择',
+                searchPlaceholder: '搜索菜单...',
+                all: '全部',
+                drinks: '饮品',
+                food: '食物',
+                dessert: '甜品',
+                cart: '购物车',
+                emptyCart: '购物车为空',
+                total: '总计',
+                checkout: '结账',
+                voiceGuide: '语音导览',
+                voiceGuideOff: '关闭语音导览',
+                goHome: '首页',
+                payment: '支付',
+                totalPayment: '总金额',
+                paymentConfirm: '确认支付',
+                cancel: '取消',
+                cardPayment: '卡支付',
+                mobilePayment: '移动支付',
+                cashPayment: '现金支付',
+                orderComplete: '订单完成',
+                orderNumber: '订单号',
+                orderInfo: '订单详情',
+                newOrder: '新订单',
+                addToCart: '加入购物车',
+                close: '关闭',
+                noResults: '未找到结果'
+            }
+        };
+
+        // 메뉴 번역 데이터
+        const menuTranslations = {
+            ko: {
+                americano: { name: '카페 아메리카노', desc: '에스프레소에 물을 더해 부드럽고 깔끔한 맛의 커피' },
+                latte: { name: '카페 라떼', desc: '부드러운 에스프레소와 우유가 어우러진 클래식한 커피' },
+                grapefruit: { name: '자몽 허니 블랙티', desc: '상큼한 자몽과 달콤한 꿀이 조화된 과일티' },
+                cappuccino: { name: '카푸치노', desc: '에스프레소와 우유 거품이 어우러진 이탈리안 커피' },
+                mocha: { name: '카페 모카', desc: '초콜릿과 커피가 만나 달콤하고 진한 맛의 커피' },
+                vanilla: { name: '바닐라 라떼', desc: '바닐라 시럽이 들어간 부드럽고 달콤한 라떼' },
+                brood: { name: '브루드 커피', desc: '시즌에 어울리는 원두 종류를 선정하여 신선하게 브루드(Brewed)되어 제공되는 드립커피로, 원두 커피의 풍부한 맛과 향을 따뜻하게 즐기실 수 있습니다.' },
+                yusu: { name: '여수 윤슬 헤이즐넛 콜드브루', desc: '햇빛이나 달빛에 비치어 반짝이는 잔물결이라는 "윤슬"을 형상화한 헤이즐넛 콜드브루' },
+                bejarim: { name: '제주 비자림 리저브 콜드 브루', desc: '리저브 콜드브루에 말차 돌체 베이스를 추가하여 제주 천년의 숲 비자림을 표현한 음료' },
+                sandwich: { name: '에그 샌드위치', desc: '부드러운 계란과 신선한 야채가 듬뿍 들어간 샌드위치' },
+                bagel: { name: '베이글', desc: '쫄깃한 식감의 베이글' },
+                salad: { name: '그린 샐러드', desc: '신선한 채소와 드레싱이 곁들여진 샐러드' },
+                cake: { name: '치즈 케이크', desc: '부드럽고 진한 맛의 뉴욕 스타일 치즈 케이크' },
+                cookie: { name: '초콜릿 칩 쿠키', desc: '바삭하고 달콤한 초콜릿 칩 쿠키' },
+                muffin: { name: '블루베리 머핀', desc: '신선한 블루베리가 들어간 달콤한 머핀' }
+            },
+            en: {
+                americano: { name: 'Caffe Americano', desc: 'Smooth and clean-tasting coffee made by adding water to espresso' },
+                latte: { name: 'Caffe Latte', desc: 'Classic coffee with smooth espresso and milk' },
+                grapefruit: { name: 'Grapefruit Honey Black Tea', desc: 'Fruit tea with refreshing grapefruit and sweet honey' },
+                cappuccino: { name: 'Cappuccino', desc: 'Italian coffee with espresso and milk foam' },
+                mocha: { name: 'Caffe Mocha', desc: 'Sweet and rich coffee with chocolate' },
+                vanilla: { name: 'Vanilla Latte', desc: 'Smooth and sweet latte with vanilla syrup' },
+                brood: { name: 'Brewed Coffee', desc: 'Freshly brewed drip coffee with seasonal beans, offering rich flavor and aroma' },
+                yusu: { name: 'Yeosu Yunsul Hazelnut Cold Brew', desc: 'Hazelnut cold brew inspired by "Yunsul", sparkling ripples in sunlight or moonlight' },
+                bejarim: { name: 'Jeju Bijarim Reserve Cold Brew', desc: 'Reserve cold brew with matcha dolce base, expressing Jeju\'s thousand-year-old Bijarim forest' },
+                sandwich: { name: 'Egg Sandwich', desc: 'Sandwich with soft eggs and fresh vegetables' },
+                bagel: { name: 'Bagel', desc: 'Chewy bagel' },
+                salad: { name: 'Green Salad', desc: 'Fresh vegetables with dressing' },
+                cake: { name: 'Cheesecake', desc: 'Smooth and rich New York style cheesecake' },
+                cookie: { name: 'Chocolate Chip Cookie', desc: 'Crispy and sweet chocolate chip cookie' },
+                muffin: { name: 'Blueberry Muffin', desc: 'Sweet muffin with fresh blueberries' }
+            },
+            ja: {
+                americano: { name: 'カフェアメリカーノ', desc: 'エスプレッソに水を加えた滑らかでクリーンな味のコーヒー' },
+                latte: { name: 'カフェラテ', desc: '滑らかなエスプレッソとミルクが調和したクラシックなコーヒー' },
+                grapefruit: { name: 'グレープフルーツ ハニー ブラックティー', desc: '爽やかなグレープフルーツと甘い蜂蜜が調和したフルーツティー' },
+                cappuccino: { name: 'カプチーノ', desc: 'エスプレッソとミルクフォームが調和したイタリアンコーヒー' },
+                mocha: { name: 'カフェモカ', desc: 'チョコレートとコーヒーが合わさった甘くて深い味のコーヒー' },
+                vanilla: { name: 'バニララテ', desc: 'バニラシロップが入った滑らかで甘いラテ' },
+                brood: { name: 'ブルードコーヒー', desc: '季節に合わせた豆を選んで新鮮にブルードされたドリップコーヒーで、豆コーヒーの豊かな味と香りを温かく楽しめます' },
+                yusu: { name: '麗水 ユンスル ヘーゼルナッツ コールドブリュー', desc: '陽光や月光に照らされてきらめく波紋「ユンスル」を形象化したヘーゼルナッツコールドブリュー' },
+                bejarim: { name: '済州 ビジャリム リザーブ コールドブリュー', desc: 'リザーブコールドブリューに抹茶ドルチェベースを追加して済州千年の森ビジャリムを表現した飲料' },
+                sandwich: { name: 'エッグサンドイッチ', desc: '柔らかい卵と新鮮な野菜がたっぷり入ったサンドイッチ' },
+                bagel: { name: 'ベーグル', desc: 'モチモチした食感のベーグル' },
+                salad: { name: 'グリーンサラダ', desc: '新鮮な野菜とドレッシングが添えられたサラダ' },
+                cake: { name: 'チーズケーキ', desc: '滑らかで濃厚な味のニューヨークスタイルのチーズケーキ' },
+                cookie: { name: 'チョコレートチップクッキー', desc: 'サクサクで甘いチョコレートチップクッキー' },
+                muffin: { name: 'ブルーベリーマフィン', desc: '新鮮なブルーベリーが入った甘いマフィン' }
+            },
+            zh: {
+                americano: { name: '美式咖啡', desc: '在浓缩咖啡中加入水制成的柔和清爽口感的咖啡' },
+                latte: { name: '拿铁咖啡', desc: '柔和的浓缩咖啡与牛奶融合的经典咖啡' },
+                grapefruit: { name: '西柚蜂蜜红茶', desc: '清爽的西柚与甜美的蜂蜜融合的水果茶' },
+                cappuccino: { name: '卡布奇诺', desc: '浓缩咖啡与牛奶泡沫融合的意式咖啡' },
+                mocha: { name: '摩卡咖啡', desc: '巧克力与咖啡相遇的甜美浓郁咖啡' },
+                vanilla: { name: '香草拿铁', desc: '加入香草糖浆的柔和甜美拿铁' },
+                brood: { name: '手冲咖啡', desc: '精选当季咖啡豆新鲜冲泡的滴滤咖啡，可温暖地享受咖啡豆的丰富味道和香气' },
+                yusu: { name: '丽水润瑟榛果冷萃', desc: '将阳光或月光照射下闪烁的涟漪"润瑟"形象化的榛果冷萃' },
+                bejarim: { name: '济州扁柏林臻选冷萃', desc: '在臻选冷萃中加入抹茶多尔切基底，表现济州千年森林扁柏林的饮品' },
+                sandwich: { name: '鸡蛋三明治', desc: '加入柔软鸡蛋和新鲜蔬菜的三明治' },
+                bagel: { name: '贝果', desc: '有嚼劲的贝果' },
+                salad: { name: '绿色沙拉', desc: '新鲜蔬菜配以调味汁的沙拉' },
+                cake: { name: '芝士蛋糕', desc: '柔和浓郁的纽约风格芝士蛋糕' },
+                cookie: { name: '巧克力片曲奇', desc: '酥脆甜美的巧克力片曲奇' },
+                muffin: { name: '蓝莓马芬', desc: '加入新鲜蓝莓的甜美马芬' }
+            }
+        };
+
+        // 언어 선택 모달 열기
+        function openLanguageModal() {
+            const modal = document.getElementById('languageModal');
+            const t = translations[currentLanguage];
+            const languageTitleText = currentLanguage === 'ko' ? '언어 선택' :
+                                     currentLanguage === 'en' ? 'Select Language' :
+                                     currentLanguage === 'ja' ? '言語選択' :
+                                     '选择语言';
+            document.getElementById('languageModalTitle').textContent = languageTitleText;
+            modal.classList.add('active');
+        }
+
+        // 언어 선택 모달 닫기
+        function closeLanguageModal(event) {
+            if (event && event.target.id === 'languageModal') {
+                // 배경 클릭 시 닫기
+                document.getElementById('languageModal').classList.remove('active');
+            } else if (!event) {
+                // 프로그래밍 방식으로 닫기
+                document.getElementById('languageModal').classList.remove('active');
+            }
+        }
+
+        // 언어 선택
+        function selectLanguage(lang) {
+            currentLanguage = lang;
+            updateLanguage();
+            closeLanguageModal();
+        }
+
+        // 언어 업데이트
+        function updateLanguage() {
+            const t = translations[currentLanguage];
+            
+            // 시작 화면
+            document.getElementById('startTitle').textContent = t.startTitle;
+            document.getElementById('normalModeText').textContent = t.normalModeText;
+            document.getElementById('normalModeSubtitle').textContent = t.normalModeSubtitle;
+            document.getElementById('accessibilityModeText').textContent = t.accessibilityModeText;
+            document.getElementById('accessibilityModeSubtitle').textContent = t.accessibilityModeSubtitle;
+            
+            // 언어 모달 제목 업데이트
+            const languageTitleText = currentLanguage === 'ko' ? '언어 선택' :
+                                     currentLanguage === 'en' ? 'Select Language' :
+                                     currentLanguage === 'ja' ? '言語選択' :
+                                     '选择语言';
+            const languageModalTitle = document.getElementById('languageModalTitle');
+            if (languageModalTitle) {
+                languageModalTitle.textContent = languageTitleText;
+            }
+            
+            // 메인 화면 업데이트 (이미 로드된 경우)
+            if (document.getElementById('mainScreen').classList.contains('active')) {
+                updateMainScreenLanguage();
+            }
+        }
+
+        // 메인 화면 언어 업데이트
+        function updateMainScreenLanguage() {
+            const t = translations[currentLanguage];
+            
+            // 헤더
+            const menuSelection = document.querySelector('.header h2');
+            if (menuSelection) menuSelection.textContent = t.menuSelection;
+            
+            const searchInputEl = document.getElementById('searchInput');
+            if (searchInputEl) searchInputEl.placeholder = t.searchPlaceholder;
+            
+            const voiceToggle = document.getElementById('voiceToggle');
+            if (voiceToggle) voiceToggle.innerHTML = voiceEnabled ? `🔇 ${t.voiceGuideOff}` : `🔊 ${t.voiceGuide}`;
+            
+            const goHomeBtn = document.querySelector('.header-btn[onclick="goToStart()"]');
+            if (goHomeBtn) goHomeBtn.textContent = t.goHome;
+            
+            // 카테고리 버튼
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            categoryButtons.forEach(btn => {
+                const onclick = btn.getAttribute('onclick');
+                if (onclick.includes("'all'")) btn.textContent = t.all;
+                else if (onclick.includes("'drinks'")) btn.textContent = t.drinks;
+                else if (onclick.includes("'food'")) btn.textContent = t.food;
+                else if (onclick.includes("'dessert'")) btn.textContent = t.dessert;
+            });
+            
+            // 장바구니
+            const cartTitle = document.querySelector('.cart-title');
+            if (cartTitle) cartTitle.textContent = t.cart;
+            
+            const cartTotalLabel = document.querySelector('.cart-total-label');
+            if (cartTotalLabel) cartTotalLabel.textContent = t.total;
+            
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            if (checkoutBtn) checkoutBtn.textContent = t.checkout;
+            
+            // 메뉴 다시 로드
+            const searchQuery = searchInputEl ? searchInputEl.value.trim() : '';
+            loadMenu(currentCategory, searchQuery);
+        }
+
+        // 메뉴 데이터
+        const menuData = {
+            drinks: [
+                {
+                    id: 'americano',
+                    name: '카페 아메리카노',
+                    desc: '에스프레소에 물을 더해 부드럽고 깔끔한 맛의 커피',
+                    price: 4500,
+                    image: 'images/americano.jpg' // 이미지 경로를 여기에 추가하세요 (예: 'images/americano.jpg')
+                },
+                {
+                    id: 'latte',
+                    name: '카페 라떼',
+                    desc: '부드러운 에스프레소와 우유가 어우러진 클래식한 커피',
+                    price: 5000,
+                    image: 'images/latte.jpg' // 이미지 경로를 여기에 추가하세요 (예: 'images/latte.jpg')
+                },
+                {
+                    id: 'grapefruit',
+                    name: '자몽 허니 블랙티',
+                    desc: '상큼한 자몽과 달콤한 꿀이 조화된 과일티',
+                    price: 6100,
+                    image: 'images/grapefruit.jpg' // 이미지 경로를 여기에 추가하세요 (예: 'images/grapefruit.jpg')
+                },
+                {
+                    id: 'cappuccino',
+                    name: '카푸치노',
+                    desc: '에스프레소와 우유 거품이 어우러진 이탈리안 커피',
+                    price: 5000,
+                    image: 'images/cappucino.jpg' // 이미지 경로를 여기에 추가하세요 (예: 'images/cappuccino.jpg')
+                },
+                {
+                    id: 'mocha',
+                    name: '카페 모카',
+                    desc: '초콜릿과 커피가 만나 달콤하고 진한 맛의 커피',
+                    price: 5500,
+                    image: 'images/mocca.jpg' // 이미지 경로를 여기에 추가하세요 (예: 'images/mocha.jpg')
+                },
+                {
+                    id: 'vanilla',
+                    name: '바닐라 라떼',
+                    desc: '바닐라 시럽이 들어간 부드럽고 달콤한 라떼',
+                    price: 5500,
+                    image: 'images/vanillalatte.jpg' // 이미지 경로를 여기에 추가하세요 (예: 'images/vanilla.jpg')
+                },
+                {
+                    id: 'brood',
+                    name: '브루드 커피',
+                    desc: '시즌에 어울리는 원두 종류를 선정하여 신선하게 브루드(Brewed)되어 제공되는 드립커피로, 원두 커피의 풍부한 맛과 향을 따뜻하게 즐기실 수 있습니다.',
+                    price: 4900,
+                    image: 'images/brood.jpg'
+                },
+                {
+                    id: 'yusu',
+                    name: '여수 윤슬 헤이즐넛 콜드브루',
+                    desc: '햇빛이나 달빛에 비치어 반짝이는 잔물결이라는 "윤슬"을 형상화한 헤이즐넛 콜드브루',
+                    price: 7500,
+                    image: 'images/yusu.jpg'
+                },
+                {
+                    id: 'bejarim',
+                    name: '제주 비자림 리저브 콜드 브루',
+                    desc: '리저브 콜드브루에 말차 돌체 베이스를 추가하여 제주 천년의 숲 비자림을 표현한 음료',
+                    price: 9000,
+                    image: 'images/bejarim.jpg'
+                }
+            ],
+            food: [
+                {
+                    id: 'sandwich',
+                    name: '에그 샌드위치',
+                    desc: '부드러운 계란과 신선한 야채가 듬뿍 들어간 샌드위치',
+                    price: 5500,
+                    image: 'images/sandwitch.jpg' // 이미지 경로를 여기에 추가하세요 (예: 'images/sandwich.jpg')
+                },
+                {
+                    id: 'bagel',
+                    name: '베이글',
+                    desc: '쫄깃한 식감의 베이글',
+                    price: 3500,
+                    image: 'images/bagel.jpg' // 이미지 경로를 여기에 추가하세요 (예: 'images/bagel.jpg')
+                },
+                {
+                    id: 'salad',
+                    name: '그린 샐러드',
+                    desc: '신선한 채소와 드레싱이 곁들여진 샐러드',
+                    price: 7500,
+                    image: 'images/salad.jpg' // 이미지 경로를 여기에 추가하세요 (예: 'images/salad.jpg')
+                }
+            ],
+            dessert: [
+                {
+                    id: 'cake',
+                    name: '치즈 케이크',
+                    desc: '부드럽고 진한 맛의 뉴욕 스타일 치즈 케이크',
+                    price: 6500,
+                    image: 'images/cake.jpg' // 이미지 경로를 여기에 추가하세요 (예: 'images/cake.jpg')
+                },
+                {
+                    id: 'cookie',
+                    name: '초콜릿 칩 쿠키',
+                    desc: '바삭하고 달콤한 초콜릿 칩 쿠키',
+                    price: 3500,
+                    image: 'images/cookie.jpg' // 이미지 경로를 여기에 추가하세요 (예: 'images/cookie.jpg')
+                },
+                {
+                    id: 'muffin',
+                    name: '블루베리 머핀',
+                    desc: '신선한 블루베리가 들어간 달콤한 머핀',
+                    price: 4500,
+                    image: 'images/muffin.jpg' // 이미지 경로를 여기에 추가하세요 (예: 'images/muffin.jpg')
+                }
+            ]
+        };
+
+        // 모드 선택
+        function selectMode(mode) {
+            currentMode = mode;
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('mainScreen').classList.add('active');
+            
+            if (mode === 'accessibility') {
+                document.body.classList.add('accessibility-mode');
+                const accessibilityMsg = currentLanguage === 'ko' ? '접근성 모드가 선택되었습니다. 글자와 버튼이 크게 표시됩니다.' :
+                                       currentLanguage === 'en' ? 'Accessibility mode selected. Text and buttons will be displayed larger.' :
+                                       currentLanguage === 'ja' ? 'アクセシビリティモードが選択されました。文字とボタンが大きく表示されます。' :
+                                       '已选择无障碍模式。文字和按钮将显示更大。';
+                speak(accessibilityMsg);
+            } else {
+                document.body.classList.remove('accessibility-mode');
+                const normalMsg = currentLanguage === 'ko' ? '일반 모드가 선택되었습니다.' :
+                                 currentLanguage === 'en' ? 'Normal mode selected.' :
+                                 currentLanguage === 'ja' ? '通常モードが選択されました。' :
+                                 '已选择普通模式。';
+                speak(normalMsg);
+            }
+            
+            loadMenu(currentCategory);
+            updateCart();
+            document.getElementById('voiceToggleBtn').style.display = 'block';
+            updateMainScreenLanguage();
+            
+            // 검색창 초기화
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.value = '';
+            }
+        }
+
+        // 시작 화면으로
+        function goToStart() {
+            document.getElementById('mainScreen').classList.remove('active');
+            document.getElementById('paymentScreen').classList.remove('active');
+            document.getElementById('completeScreen').classList.remove('active');
+            document.getElementById('hotColdScreen').classList.remove('active');
+            document.getElementById('sizeScreen').classList.remove('active');
+            document.getElementById('customScreen').classList.remove('active');
+            document.getElementById('startScreen').style.display = 'flex';
+            document.getElementById('voiceToggleBtn').style.display = 'none';
+            cart = [];
+            selectedPaymentMethod = null;
+            
+            // 옵션 선택 초기화
+            currentOptionMenu = null;
+            currentOptionCategory = null;
+            selectedHotCold = null;
+            selectedSize = null;
+            selectedCustomOptions = [];
+            
+            // 검색창 초기화
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.value = '';
+            }
+        }
+
+        // 카테고리 선택
+        function selectCategory(category) {
+            currentCategory = category;
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // 검색어 유지하면서 카테고리 변경
+            const searchInput = document.getElementById('searchInput');
+            const searchQuery = searchInput ? searchInput.value.trim() : '';
+            loadMenu(category, searchQuery);
+            
+            const t = translations[currentLanguage];
+            const categoryNames = {
+                'all': t.all,
+                'drinks': t.drinks,
+                'food': t.food,
+                'dessert': t.dessert
+            };
+            const categoryMsg = currentLanguage === 'ko' ? `${categoryNames[category]} 카테고리를 선택하셨습니다.` :
+                              currentLanguage === 'en' ? `You selected ${categoryNames[category]}.` :
+                              currentLanguage === 'ja' ? `${categoryNames[category]}を選択しました。` :
+                              `${categoryNames[category]}已选择。`;
+            speak(categoryMsg);
+        }
+
+        // 메뉴 로드
+        function loadMenu(category, searchQuery = '') {
+            const menuGrid = document.getElementById('menuGrid');
+            let menus = [];
+            
+            // 전체 카테고리인 경우 모든 메뉴 수집
+            if (category === 'all') {
+                Object.keys(menuData).forEach(cat => {
+                    menuData[cat].forEach(menu => {
+                        menus.push({
+                            ...menu,
+                            category: cat
+                        });
+                    });
+                });
+            } else {
+                // 특정 카테고리의 메뉴만 가져오기
+                menus = (menuData[category] || []).map(menu => ({
+                    ...menu,
+                    category: category
+                }));
+            }
+            
+            // 메뉴 번역 적용
+            const menuTrans = menuTranslations[currentLanguage] || {};
+            menus = menus.map(menu => {
+                const translation = menuTrans[menu.id];
+                return {
+                    ...menu,
+                    displayName: translation ? translation.name : menu.name,
+                    displayDesc: translation ? translation.desc : menu.desc
+                };
+            });
+            
+            // 검색어가 있으면 필터링 (번역된 이름과 설명으로 검색)
+            if (searchQuery) {
+                const query = searchQuery.toLowerCase();
+                menus = menus.filter(menu => 
+                    menu.displayName.toLowerCase().includes(query) || 
+                    menu.displayDesc.toLowerCase().includes(query)
+                );
+            }
+            
+            const t = translations[currentLanguage];
+            if (menus.length === 0) {
+                menuGrid.innerHTML = `<div style="text-align: center; color: #999; font-size: 32px; padding: 60px;">${t.noResults}</div>`;
+            } else {
+                const currencySymbol = currentLanguage === 'ko' ? '원' : currentLanguage === 'ja' ? '円' : currentLanguage === 'zh' ? '元' : '₩';
+                menuGrid.innerHTML = menus.map(menu => `
+                    <div class="menu-item" onclick="showMenuDetail('${menu.id}', '${menu.category}')">
+                        ${menu.image ? `<img src="${menu.image}" alt="${menu.displayName}" class="menu-item-image" onerror="this.style.display='none'">` : ''}
+                        <div class="menu-item-name">${menu.displayName}</div>
+                        <div class="menu-item-desc">${menu.displayDesc}</div>
+                        <div class="menu-item-price">${menu.price.toLocaleString()}${currencySymbol}</div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // 메뉴 검색
+        function searchMenu() {
+            const searchInput = document.getElementById('searchInput');
+            const searchQuery = searchInput.value.trim();
+            
+            // 현재 선택한 카테고리에서만 검색 (전체 카테고리 선택 시에만 전체에서 검색)
+            loadMenu(currentCategory, searchQuery);
+        }
+
+        // 메뉴 상세 정보 표시
+        function showMenuDetail(menuId, category) {
+            const menu = menuData[category].find(m => m.id === menuId);
+            if (!menu) return;
+
+            currentModalMenu = menuId;
+            currentModalCategory = category;
+
+            const modal = document.getElementById('menuModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalName = document.getElementById('modalName');
+            const modalDesc = document.getElementById('modalDesc');
+            const modalPrice = document.getElementById('modalPrice');
+
+            if (menu.image) {
+                modalImage.src = menu.image;
+                modalImage.alt = menu.name;
+                modalImage.style.display = 'block';
+                modalImage.onerror = function() {
+                    this.style.display = 'none';
+                };
+            } else {
+                modalImage.style.display = 'none';
+            }
+
+            const menuTrans = menuTranslations[currentLanguage] || {};
+            const translation = menuTrans[menu.id];
+            const displayName = translation ? translation.name : menu.name;
+            const displayDesc = translation ? translation.desc : menu.desc;
+            const currencySymbol = currentLanguage === 'ko' ? '원' : currentLanguage === 'ja' ? '円' : currentLanguage === 'zh' ? '元' : '₩';
+            
+            modalName.textContent = displayName;
+            modalDesc.textContent = displayDesc;
+            modalPrice.textContent = menu.price.toLocaleString() + currencySymbol;
+            
+            // 모달 버튼 번역
+            const t = translations[currentLanguage];
+            const addBtn = document.querySelector('.menu-modal-add');
+            const closeBtn = document.querySelector('.menu-modal-cancel');
+            if (addBtn) addBtn.textContent = t.addToCart;
+            if (closeBtn) closeBtn.textContent = t.close;
+
+            modal.classList.add('active');
+            
+            // 접근성 모드에서만 상세 정보 음성 안내
+            if (currentMode === 'accessibility') {
+                const detailMsg = currentLanguage === 'ko' ? `${displayName}의 상세 정보입니다. ${displayDesc}` :
+                                 currentLanguage === 'en' ? `Details for ${displayName}. ${displayDesc}` :
+                                 currentLanguage === 'ja' ? `${displayName}の詳細情報です。${displayDesc}` :
+                                 `${displayName}的详细信息。${displayDesc}`;
+                speak(detailMsg);
+            }
+        }
+
+        // 모달 닫기
+        function closeMenuModal(event) {
+            if (event && event.target.id === 'menuModal') {
+                // 배경 클릭 시 닫기
+                document.getElementById('menuModal').classList.remove('active');
+            } else if (!event) {
+                // 버튼 클릭 시 닫기
+                document.getElementById('menuModal').classList.remove('active');
+            }
+            currentModalMenu = null;
+            currentModalCategory = null;
+        }
+
+        // 모달에서 옵션 선택 시작 또는 바로 장바구니에 추가
+        function addToCartFromModal() {
+            if (currentModalMenu && currentModalCategory) {
+                // 음료 카테고리인 경우에만 옵션 선택 화면으로
+                if (currentModalCategory === 'drinks') {
+                    currentOptionMenu = currentModalMenu;
+                    currentOptionCategory = currentModalCategory;
+                    selectedHotCold = null;
+                    selectedSize = null;
+                    selectedCustomOptions = [];
+                    closeMenuModal();
+                    startOptionSelection();
+                } else {
+                    // 음료가 아닌 경우 (푸드, 디저트) 바로 장바구니에 추가
+                    addToCart(currentModalMenu, currentModalCategory);
+                    closeMenuModal();
+                }
+            }
+        }
+
+        // 옵션 선택 시작 (Hot/Cold 선택)
+        function startOptionSelection() {
+            document.getElementById('mainScreen').classList.remove('active');
+            document.getElementById('hotColdScreen').classList.add('active');
+            updateOptionScreenLanguage();
+        }
+
+        // Hot/Cold 선택
+        function selectHotCold(type) {
+            selectedHotCold = type;
+            document.querySelectorAll('#hotColdScreen .option-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            document.getElementById('hotColdNextBtn').disabled = false;
+        }
+
+        // 사이즈 선택 화면으로
+        function goToSizeSelection() {
+            if (!selectedHotCold) return;
+            
+            document.getElementById('hotColdScreen').classList.remove('active');
+            document.getElementById('sizeScreen').classList.add('active');
+            updateOptionScreenLanguage();
+        }
+
+        // Hot/Cold 선택 화면으로 돌아가기
+        function goBackFromOptions() {
+            document.getElementById('hotColdScreen').classList.remove('active');
+            document.getElementById('mainScreen').classList.add('active');
+        }
+
+        // 사이즈 선택
+        function selectSize(size) {
+            selectedSize = size;
+            document.querySelectorAll('#sizeScreen .size-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            document.getElementById('sizeNextBtn').disabled = false;
+        }
+
+        // 커스텀 옵션 화면으로
+        function goToCustomOptions() {
+            if (!selectedSize) return;
+            
+            document.getElementById('sizeScreen').classList.remove('active');
+            document.getElementById('customScreen').classList.add('active');
+            loadCustomOptions();
+            updateOptionScreenLanguage();
+        }
+
+        // 사이즈 선택 화면으로 돌아가기
+        function goBackToHotCold() {
+            document.getElementById('sizeScreen').classList.remove('active');
+            document.getElementById('hotColdScreen').classList.add('active');
+        }
+
+        // 커스텀 옵션 로드
+        function loadCustomOptions() {
+            const customOptionsListEl = document.getElementById('customOptionsList');
+            const t = translations[currentLanguage];
+            const currencySymbol = currentLanguage === 'ko' ? '원' : currentLanguage === 'ja' ? '円' : currentLanguage === 'zh' ? '元' : '₩';
+            
+            // 커스텀 옵션 번역
+            const customOptionsTrans = {
+                ko: {
+                    shot: '샷 추가',
+                    topping: '토핑 추가',
+                    chocolate: '초콜릿',
+                    whipping: '휘핑 크림',
+                    syrup: '시럽 추가',
+                    milk: '우유 추가'
+                },
+                en: {
+                    shot: 'Extra Shot',
+                    topping: 'Extra Topping',
+                    chocolate: 'Chocolate',
+                    whipping: 'Whipped Cream',
+                    syrup: 'Extra Syrup',
+                    milk: 'Extra Milk'
+                },
+                ja: {
+                    shot: 'ショット追加',
+                    topping: 'トッピング追加',
+                    chocolate: 'チョコレート',
+                    whipping: 'ホイップクリーム',
+                    syrup: 'シロップ追加',
+                    milk: 'ミルク追加'
+                },
+                zh: {
+                    shot: '加一份浓缩',
+                    topping: '加配料',
+                    chocolate: '巧克力',
+                    whipping: '鲜奶油',
+                    syrup: '加糖浆',
+                    milk: '加牛奶'
+                }
+            };
+            
+            const trans = customOptionsTrans[currentLanguage] || customOptionsTrans.ko;
+            
+            customOptionsListEl.innerHTML = customOptionsList.map(option => {
+                const isSelected = selectedCustomOptions.includes(option.id);
+                const optionName = trans[option.id] || option.name;
+                return `
+                    <div class="custom-option-item ${isSelected ? 'selected' : ''}" onclick="toggleCustomOption('${option.id}')">
+                        <div>
+                            <div class="custom-option-name">${optionName}</div>
+                            <div class="custom-option-price">+${option.price.toLocaleString()}${currencySymbol}</div>
+                        </div>
+                        <div class="custom-option-checkbox"></div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 커스텀 옵션 토글
+        function toggleCustomOption(optionId) {
+            const index = selectedCustomOptions.indexOf(optionId);
+            if (index > -1) {
+                selectedCustomOptions.splice(index, 1);
+            } else {
+                selectedCustomOptions.push(optionId);
+            }
+            loadCustomOptions();
+        }
+
+        // 사이즈 선택 화면으로 돌아가기
+        function goBackToSize() {
+            document.getElementById('customScreen').classList.remove('active');
+            document.getElementById('sizeScreen').classList.add('active');
+        }
+
+        // 옵션 선택 완료 후 장바구니에 추가
+        function addToCartWithOptions() {
+            if (!currentOptionMenu || !currentOptionCategory || !selectedHotCold || !selectedSize) return;
+
+            const menu = menuData[currentOptionCategory].find(m => m.id === currentOptionMenu);
+            if (!menu) return;
+
+            // 커스텀 옵션 가격 계산
+            const customPrice = selectedCustomOptions.length * 500;
+            
+            // 옵션 정보 생성
+            const options = {
+                hotCold: selectedHotCold,
+                size: selectedSize,
+                customOptions: [...selectedCustomOptions],
+                customPrice: customPrice
+            };
+
+            // 장바구니에 추가 (옵션 정보 포함)
+            const cartItem = {
+                ...menu,
+                category: currentOptionCategory,
+                quantity: 1,
+                options: options,
+                displayName: getMenuDisplayName(menu.id),
+                finalPrice: menu.price + customPrice
+            };
+
+            cart.push(cartItem);
+            updateCart();
+            
+            // 화면 초기화
+            document.getElementById('customScreen').classList.remove('active');
+            document.getElementById('mainScreen').classList.add('active');
+            
+            currentOptionMenu = null;
+            currentOptionCategory = null;
+            selectedHotCold = null;
+            selectedSize = null;
+            selectedCustomOptions = [];
+            
+            // 음성 안내
+            const menuTrans = menuTranslations[currentLanguage] || {};
+            const translation = menuTrans[menu.id];
+            const displayName = translation ? translation.name : menu.name;
+            
+            const addMsg = currentLanguage === 'ko' ? `${displayName}이 장바구니에 추가되었습니다.` :
+                          currentLanguage === 'en' ? `${displayName} has been added to cart.` :
+                          currentLanguage === 'ja' ? `${displayName}がカートに追加されました。` :
+                          `${displayName}已加入购物车。`;
+            speak(addMsg);
+        }
+
+        // 메뉴 표시 이름 가져오기
+        function getMenuDisplayName(menuId) {
+            const menuTrans = menuTranslations[currentLanguage] || {};
+            const translation = menuTrans[menuId];
+            return translation ? translation.name : menuData[currentOptionCategory]?.find(m => m.id === menuId)?.name || '';
+        }
+
+        // 옵션 화면 언어 업데이트
+        function updateOptionScreenLanguage() {
+            const t = translations[currentLanguage];
+            
+            // Hot/Cold 화면
+            const hotColdTitle = document.getElementById('hotColdTitle');
+            if (hotColdTitle) {
+                hotColdTitle.textContent = currentLanguage === 'ko' ? '온도를 선택하세요' :
+                                         currentLanguage === 'en' ? 'Select Temperature' :
+                                         currentLanguage === 'ja' ? '温度を選択してください' :
+                                         '请选择温度';
+            }
+            
+            const hotBtn = document.querySelector('#hotColdScreen .option-btn:first-child');
+            const coldBtn = document.querySelector('#hotColdScreen .option-btn:last-child');
+            if (hotBtn) {
+                hotBtn.textContent = currentLanguage === 'ko' ? '🔥 뜨거운' :
+                                    currentLanguage === 'en' ? '🔥 Hot' :
+                                    currentLanguage === 'ja' ? '🔥 熱い' :
+                                    '🔥 热';
+            }
+            if (coldBtn) {
+                coldBtn.textContent = currentLanguage === 'ko' ? '❄️ 차가운' :
+                                     currentLanguage === 'en' ? '❄️ Cold' :
+                                     currentLanguage === 'ja' ? '❄️ 冷たい' :
+                                     '❄️ 冷';
+            }
+            
+            // 사이즈 화면
+            const sizeTitle = document.getElementById('sizeTitle');
+            if (sizeTitle) {
+                sizeTitle.textContent = currentLanguage === 'ko' ? '사이즈를 선택하세요' :
+                                       currentLanguage === 'en' ? 'Select Size' :
+                                       currentLanguage === 'ja' ? 'サイズを選択してください' :
+                                       '请选择尺寸';
+            }
+            
+            // 커스텀 화면
+            const customTitle = document.getElementById('customTitle');
+            if (customTitle) {
+                customTitle.textContent = currentLanguage === 'ko' ? '커스텀 옵션을 선택하세요' :
+                                         currentLanguage === 'en' ? 'Select Custom Options' :
+                                         currentLanguage === 'ja' ? 'カスタムオプションを選択してください' :
+                                         '请选择自定义选项';
+            }
+            
+            // 네비게이션 버튼
+            const backBtns = document.querySelectorAll('.option-back');
+            const nextBtns = document.querySelectorAll('.option-next');
+            const backText = currentLanguage === 'ko' ? '이전' :
+                           currentLanguage === 'en' ? 'Back' :
+                           currentLanguage === 'ja' ? '戻る' :
+                           '返回';
+            const nextText = currentLanguage === 'ko' ? '다음' :
+                           currentLanguage === 'en' ? 'Next' :
+                           currentLanguage === 'ja' ? '次へ' :
+                           '下一步';
+            const addText = currentLanguage === 'ko' ? '장바구니에 추가' :
+                           currentLanguage === 'en' ? 'Add to Cart' :
+                           currentLanguage === 'ja' ? 'カートに追加' :
+                           '加入购物车';
+            
+            backBtns.forEach(btn => {
+                if (btn.textContent.includes('이전') || btn.textContent.includes('Back') || btn.textContent.includes('戻る') || btn.textContent.includes('返回')) {
+                    btn.textContent = backText;
+                }
+            });
+            
+            nextBtns.forEach(btn => {
+                if (btn.textContent.includes('다음') || btn.textContent.includes('Next') || btn.textContent.includes('次へ') || btn.textContent.includes('下一步')) {
+                    btn.textContent = nextText;
+                } else if (btn.textContent.includes('장바구니') || btn.textContent.includes('Add to Cart') || btn.textContent.includes('カート') || btn.textContent.includes('购物车')) {
+                    btn.textContent = addText;
+                }
+            });
+        }
+
+        // 장바구니에 추가
+        function addToCart(menuId, category) {
+            const menu = menuData[category].find(m => m.id === menuId);
+            if (!menu) return;
+
+            const existingItem = cart.find(item => item.id === menuId && item.category === category);
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    ...menu,
+                    category,
+                    quantity: 1
+                });
+            }
+
+            updateCart();
+            
+            // 장바구니 추가 시 음성 안내
+            // 일반 모드: voiceEnabled가 true일 때만 재생
+            // 접근성 모드: 항상 재생
+            const menuTrans = menuTranslations[currentLanguage] || {};
+            const translation = menuTrans[menu.id];
+            const displayName = translation ? translation.name : menu.name;
+            
+            const addMsg = currentLanguage === 'ko' ? `${displayName}이 장바구니에 추가되었습니다.` :
+                          currentLanguage === 'en' ? `${displayName} has been added to cart.` :
+                          currentLanguage === 'ja' ? `${displayName}がカートに追加されました。` :
+                          `${displayName}已加入购物车。`;
+            speak(addMsg);
+        }
+
+        // 장바구니 업데이트
+        function updateCart() {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            const t = translations[currentLanguage];
+            const menuTrans = menuTranslations[currentLanguage] || {};
+            const currencySymbol = currentLanguage === 'ko' ? '원' : currentLanguage === 'ja' ? '円' : currentLanguage === 'zh' ? '元' : '₩';
+            const removeBtnText = currentLanguage === 'ko' ? '삭제' : currentLanguage === 'en' ? 'Remove' : currentLanguage === 'ja' ? '削除' : '删除';
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = `<div style="text-align: center; color: #999; font-size: 24px; padding: 40px;">${t.emptyCart}</div>`;
+                checkoutBtn.disabled = true;
+            } else {
+                cartItems.innerHTML = cart.map((item, index) => {
+                    const translation = menuTrans[item.id];
+                    const displayName = item.displayName || (translation ? translation.name : item.name);
+                    const itemPrice = item.finalPrice || item.price;
+                    const optionsText = item.options ? getOptionsText(item.options) : '';
+                    
+                    return `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${displayName}</div>
+                            ${optionsText ? `<div style="font-size: 20px; color: #666; margin-top: 5px;">${optionsText}</div>` : ''}
+                            <div class="cart-item-price">${(itemPrice * item.quantity).toLocaleString()}${currencySymbol}</div>
+                        </div>
+                        <div class="cart-item-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(${index}, -1)">-</button>
+                            <span class="quantity">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                            <button class="remove-btn" onclick="removeFromCart(${index})">${removeBtnText}</button>
+                        </div>
+                    </div>
+                `;
+                }).join('');
+                checkoutBtn.disabled = false;
+            }
+
+            const total = cart.reduce((sum, item) => {
+                const itemPrice = item.finalPrice || item.price;
+                return sum + (itemPrice * item.quantity);
+            }, 0);
+            cartTotal.textContent = `${total.toLocaleString()}${currencySymbol}`;
+        }
+
+        // 옵션 텍스트 생성
+        function getOptionsText(options) {
+            const hotColdText = options.hotCold === 'hot' ? 
+                (currentLanguage === 'ko' ? '뜨거운' : currentLanguage === 'en' ? 'Hot' : currentLanguage === 'ja' ? '熱い' : '热') :
+                (currentLanguage === 'ko' ? '차가운' : currentLanguage === 'en' ? 'Cold' : currentLanguage === 'ja' ? '冷たい' : '冷');
+            
+            const sizeText = options.size.charAt(0).toUpperCase() + options.size.slice(1);
+            
+            const customOptionsTrans = {
+                ko: { shot: '샷 추가', topping: '토핑', chocolate: '초콜릿', whipping: '휘핑', syrup: '시럽', milk: '우유' },
+                en: { shot: 'Extra Shot', topping: 'Topping', chocolate: 'Chocolate', whipping: 'Whipped', syrup: 'Syrup', milk: 'Milk' },
+                ja: { shot: 'ショット', topping: 'トッピング', chocolate: 'チョコ', whipping: 'ホイップ', syrup: 'シロップ', milk: 'ミルク' },
+                zh: { shot: '加浓缩', topping: '配料', chocolate: '巧克力', whipping: '鲜奶油', syrup: '糖浆', milk: '牛奶' }
+            };
+            
+            const trans = customOptionsTrans[currentLanguage] || customOptionsTrans.ko;
+            const customText = options.customOptions.map(opt => trans[opt] || opt).join(', ');
+            
+            let result = `${hotColdText} / ${sizeText}`;
+            if (customText) {
+                result += ` / ${customText}`;
+            }
+            return result;
+        }
+
+        // 수량 업데이트
+        function updateQuantity(index, change) {
+            cart[index].quantity += change;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCart();
+        }
+
+        // 장바구니에서 제거
+        function removeFromCart(index) {
+            const item = cart[index];
+            const menuTrans = menuTranslations[currentLanguage] || {};
+            const translation = menuTrans[item.id];
+            const displayName = translation ? translation.name : item.name;
+            cart.splice(index, 1);
+            updateCart();
+            
+            const removeMsg = currentLanguage === 'ko' ? `${displayName}이 장바구니에서 제거되었습니다.` :
+                             currentLanguage === 'en' ? `${displayName} has been removed from cart.` :
+                             currentLanguage === 'ja' ? `${displayName}がカートから削除されました。` :
+                             `${displayName}已从购物车中移除。`;
+            speak(removeMsg);
+        }
+
+        // 결제 화면으로
+        function goToPayment() {
+            if (cart.length === 0) return;
+
+            document.getElementById('mainScreen').classList.remove('active');
+            document.getElementById('paymentScreen').classList.add('active');
+
+            const orderSummary = document.getElementById('orderSummary');
+            const total = cart.reduce((sum, item) => {
+                const itemPrice = item.finalPrice || item.price;
+                return sum + (itemPrice * item.quantity);
+            }, 0);
+
+            const t = translations[currentLanguage];
+            const menuTrans = menuTranslations[currentLanguage] || {};
+            const currencySymbol = currentLanguage === 'ko' ? '원' : currentLanguage === 'ja' ? '円' : currentLanguage === 'zh' ? '元' : '₩';
+            
+            orderSummary.innerHTML = `
+                ${cart.map(item => {
+                    const translation = menuTrans[item.id];
+                    const displayName = item.displayName || (translation ? translation.name : item.name);
+                    const itemPrice = item.finalPrice || item.price;
+                    const optionsText = item.options ? getOptionsText(item.options) : '';
+                    return `
+                    <div class="order-summary-item">
+                        <div>
+                            <div>${displayName} x ${item.quantity}</div>
+                            ${optionsText ? `<div style="font-size: 24px; color: #666; margin-top: 5px;">${optionsText}</div>` : ''}
+                        </div>
+                        <span>${(itemPrice * item.quantity).toLocaleString()}${currencySymbol}</span>
+                    </div>
+                `;
+                }).join('')}
+                <div class="order-total">
+                    <span>${t.totalPayment}</span>
+                    <span>${total.toLocaleString()}${currencySymbol}</span>
+                </div>
+            `;
+
+            // 결제 화면 텍스트 번역
+            const paymentTitle = document.querySelector('.payment-title');
+            if (paymentTitle) paymentTitle.textContent = t.payment;
+            
+            const paymentMethods = document.querySelectorAll('.payment-method');
+            paymentMethods.forEach((btn, idx) => {
+                if (idx === 0) btn.textContent = `💳 ${t.cardPayment}`;
+                else if (idx === 1) btn.textContent = `📱 ${t.mobilePayment}`;
+                else if (idx === 2) btn.textContent = `💵 ${t.cashPayment}`;
+            });
+            
+            const paymentConfirmBtn = document.getElementById('paymentConfirmBtn');
+            const paymentCancelBtn = document.querySelector('.payment-cancel');
+            if (paymentConfirmBtn) paymentConfirmBtn.textContent = t.paymentConfirm;
+            if (paymentCancelBtn) paymentCancelBtn.textContent = t.cancel;
+
+            selectedPaymentMethod = null;
+            document.querySelectorAll('.payment-method').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById('paymentConfirmBtn').disabled = true;
+
+            const paymentMsg = currentLanguage === 'ko' ? '결제 화면입니다. 결제 방법을 선택해주세요.' :
+                              currentLanguage === 'en' ? 'Payment screen. Please select a payment method.' :
+                              currentLanguage === 'ja' ? '決済画面です。決済方法を選択してください。' :
+                              '支付页面。请选择支付方式。';
+            speak(paymentMsg);
+        }
+
+        // 결제 방법 선택
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = method;
+            document.querySelectorAll('.payment-method').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            document.getElementById('paymentConfirmBtn').disabled = false;
+
+            const t = translations[currentLanguage];
+            const methodNames = {
+                'card': t.cardPayment,
+                'mobile': t.mobilePayment,
+                'cash': t.cashPayment
+            };
+            const selectMsg = currentLanguage === 'ko' ? `${methodNames[method]}가 선택되었습니다.` :
+                             currentLanguage === 'en' ? `${methodNames[method]} has been selected.` :
+                             currentLanguage === 'ja' ? `${methodNames[method]}が選択されました。` :
+                             `已选择${methodNames[method]}。`;
+            speak(selectMsg);
+        }
+
+        // 결제 완료
+        function completePayment() {
+            if (!selectedPaymentMethod) return;
+
+            document.getElementById('paymentScreen').classList.remove('active');
+            document.getElementById('completeScreen').classList.add('active');
+
+            const t = translations[currentLanguage];
+            const menuTrans = menuTranslations[currentLanguage] || {};
+            const currencySymbol = currentLanguage === 'ko' ? '원' : currentLanguage === 'ja' ? '円' : currentLanguage === 'zh' ? '元' : '₩';
+            
+            // 주문 번호 순차 증가
+            const orderNumber = orderNumberCounter;
+            orderNumberCounter++;
+            const total = cart.reduce((sum, item) => {
+                const itemPrice = item.finalPrice || item.price;
+                return sum + (itemPrice * item.quantity);
+            }, 0);
+
+            const orderNumberText = currentLanguage === 'ko' ? `주문 번호: ${orderNumber}번` :
+                                   currentLanguage === 'en' ? `Order Number: ${orderNumber}` :
+                                   currentLanguage === 'ja' ? `注文番号: ${orderNumber}番` :
+                                   `订单号: ${orderNumber}`;
+            
+            const orderInfoText = currentLanguage === 'ko' ? '주문 내역:' :
+                                 currentLanguage === 'en' ? 'Order Details:' :
+                                 currentLanguage === 'ja' ? '注文詳細:' :
+                                 '订单详情:';
+            
+            const totalPaymentText = currentLanguage === 'ko' ? '총 결제금액:' :
+                                    currentLanguage === 'en' ? 'Total Payment:' :
+                                    currentLanguage === 'ja' ? '合計金額:' :
+                                    '总金额:';
+            
+            const pickupText = currentLanguage === 'ko' ? '픽업 대기번호는 화면과 음성으로 안내됩니다.' :
+                              currentLanguage === 'en' ? 'Pickup number will be displayed on screen and announced.' :
+                              currentLanguage === 'ja' ? 'ピックアップ番号は画面と音声で案内されます。' :
+                              '取餐号码将在屏幕和语音中显示。';
+
+            document.getElementById('orderNumber').textContent = orderNumberText;
+            document.getElementById('orderInfo').innerHTML = `
+                ${orderInfoText}<br>
+                ${cart.map(item => {
+                    const translation = menuTrans[item.id];
+                    const displayName = item.displayName || (translation ? translation.name : item.name);
+                    const optionsText = item.options ? getOptionsText(item.options) : '';
+                    return `• ${displayName} x ${item.quantity}${optionsText ? ` (${optionsText})` : ''}`;
+                }).join('<br>')}<br><br>
+                ${totalPaymentText} ${total.toLocaleString()}${currencySymbol}<br><br>
+                ${pickupText}
+            `;
+
+            // 완료 화면 텍스트 번역
+            const completeTitle = document.querySelector('.complete-title');
+            const newOrderBtn = document.querySelector('.complete-btn');
+            if (completeTitle) completeTitle.textContent = t.orderComplete;
+            if (newOrderBtn) newOrderBtn.textContent = t.newOrder;
+
+            const completeMsg = currentLanguage === 'ko' ? `주문이 완료되었습니다. 주문 번호는 ${orderNumber}번입니다. 매장에서 픽업 대기번호를 확인해주세요.` :
+                               currentLanguage === 'en' ? `Order complete. Order number is ${orderNumber}. Please check the pickup number at the store.` :
+                               currentLanguage === 'ja' ? `注文が完了しました。注文番号は${orderNumber}番です。店舗でピックアップ番号を確認してください。` :
+                               `订单已完成。订单号是${orderNumber}。请在店内查看取餐号码。`;
+            speak(completeMsg);
+        }
+
+        // 주문 초기화
+        function resetOrder() {
+            // 모든 상태 초기화
+            cart = [];
+            selectedPaymentMethod = null;
+            currentModalMenu = null;
+            currentModalCategory = null;
+            currentOptionMenu = null;
+            currentOptionCategory = null;
+            selectedHotCold = null;
+            selectedSize = null;
+            selectedCustomOptions = [];
+            voiceEnabled = false;
+            
+            // 모든 화면 초기화
+            document.getElementById('completeScreen').classList.remove('active');
+            document.getElementById('paymentScreen').classList.remove('active');
+            document.getElementById('mainScreen').classList.remove('active');
+            document.getElementById('hotColdScreen').classList.remove('active');
+            document.getElementById('sizeScreen').classList.remove('active');
+            document.getElementById('customScreen').classList.remove('active');
+            document.getElementById('menuModal').classList.remove('active');
+            
+            // 시작 화면으로
+            document.getElementById('startScreen').style.display = 'flex';
+            document.getElementById('voiceToggleBtn').style.display = 'none';
+            
+            // 장바구니 업데이트
+            updateCart();
+            
+            // 검색창 초기화
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.value = '';
+            }
+            
+            // 카테고리 초기화
+            currentCategory = 'all';
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            const allCategoryBtn = document.querySelector('.category-btn[onclick*=\'all\']');
+            if (allCategoryBtn) {
+                allCategoryBtn.classList.add('active');
+            }
+            
+            // 음성 토글 버튼 초기화
+            const voiceToggle = document.getElementById('voiceToggle');
+            if (voiceToggle) {
+                const t = translations[currentLanguage];
+                voiceToggle.innerHTML = `🔊 ${t.voiceGuide}`;
+                voiceToggle.style.background = 'rgba(255, 255, 255, 0.2)';
+            }
+            
+            // 메뉴 다시 로드
+            loadMenu(currentCategory, '');
+        }
+
+        // 메인 화면으로
+        function goToMain() {
+            document.getElementById('paymentScreen').classList.remove('active');
+            document.getElementById('mainScreen').classList.add('active');
+        }
+
+        // 음성 안내 토글
+        function toggleVoice() {
+            voiceEnabled = !voiceEnabled;
+            const btn = document.getElementById('voiceToggle');
+            const btn2 = document.getElementById('voiceToggleBtn');
+            const t = translations[currentLanguage];
+            
+            if (voiceEnabled) {
+                btn.innerHTML = `🔇 ${t.voiceGuideOff}`;
+                btn2.classList.add('active');
+                btn.style.background = '#ff4444';
+                
+                const msg = currentLanguage === 'ko' ? '음성 안내가 켜졌습니다.' :
+                           currentLanguage === 'en' ? 'Voice guide is now on.' :
+                           currentLanguage === 'ja' ? '音声ガイドがオンになりました。' :
+                           '语音导览已开启。';
+                speak(msg);
+            } else {
+                btn.innerHTML = `🔊 ${t.voiceGuide}`;
+                btn2.classList.remove('active');
+                btn.style.background = 'rgba(255, 255, 255, 0.2)';
+            }
+        }
+
+        // 음성 안내
+        function speak(text, force = false) {
+            // 접근성 모드에서는 항상 재생, 아니면 voiceEnabled가 true일 때만 재생
+            // force가 true이면 voiceEnabled와 관계없이 재생
+            if (!force && !voiceEnabled && currentMode !== 'accessibility') return;
+
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                // 현재 선택한 언어에 따라 음성 언어 설정
+                const langMap = {
+                    'ko': 'ko-KR',
+                    'en': 'en-US',
+                    'ja': 'ja-JP',
+                    'zh': 'zh-CN'
+                };
+                utterance.lang = langMap[currentLanguage] || 'ko-KR';
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // ESC 키로 모달 닫기
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                const menuModal = document.getElementById('menuModal');
+                const languageModal = document.getElementById('languageModal');
+                if (menuModal && menuModal.classList.contains('active')) {
+                    closeMenuModal();
+                } else if (languageModal && languageModal.classList.contains('active')) {
+                    closeLanguageModal();
+                }
+            }
+        });
+
+        // 초기화
+        window.addEventListener('load', () => {
+            // 시작 화면 표시
+            document.getElementById('startScreen').style.display = 'flex';
+        });
+    </script>
+</body>
+</html>
